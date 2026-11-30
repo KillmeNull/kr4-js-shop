@@ -6,7 +6,15 @@ const products = [
     price: 1000,
     discountPercent: 0,
     rating: 5,
-    isAvailable: true
+    isAvailable: true,
+    image: 'images/product-1.jpg',
+    imageAlt: 'Жёлтый настольный калькулятор 1С с красными клавишами',
+    imageWidth: 440,
+    imageHeight: 454,
+    imageSrcset: 'images/product-1-240.jpg 240w, images/product-1-320.jpg 320w, images/product-1.jpg 440w',
+    description: 'Настольный 12-разрядный калькулятор в фирменных цветах для бухгалтера и кассира.',
+    detailsUrl: 'product.html',
+    statusLabel: ''
   },
   {
     id: 2,
@@ -15,7 +23,15 @@ const products = [
     price: 2000,
     discountPercent: 0,
     rating: 4,
-    isAvailable: true
+    isAvailable: true,
+    image: 'images/product-2.jpg',
+    imageAlt: 'Жёлтая коробка программы «1С:Бухгалтерия сельскохозяйственного предприятия» с изображением трактора',
+    imageWidth: 395,
+    imageHeight: 506,
+    imageSrcset: 'images/product-2-240.jpg 240w, images/product-2-320.jpg 320w, images/product-2.jpg 395w',
+    description: 'Коробочная версия программы для ведения учёта на сельскохозяйственном предприятии.',
+    detailsUrl: 'product-2.html',
+    statusLabel: ''
   },
   {
     id: 3,
@@ -24,7 +40,15 @@ const products = [
     price: 5000,
     discountPercent: 0,
     rating: 5,
-    isAvailable: false
+    isAvailable: false,
+    image: 'images/product-3.jpg',
+    imageAlt: 'Преподаватель в жёлтой футболке 1С выступает с микрофоном на фоне плаката «1С:ERP»',
+    imageWidth: 800,
+    imageHeight: 775,
+    imageSrcset: 'images/product-3-240.jpg 240w, images/product-3-320.jpg 320w, images/product-3-480.jpg 480w, images/product-3-640.jpg 640w, images/product-3.jpg 800w',
+    description: 'Практический курс по разработке на платформе «1С:Предприятие» с опытным наставником.',
+    detailsUrl: 'product-3.html',
+    statusLabel: 'По заявке'
   },
   {
     id: 4,
@@ -33,7 +57,15 @@ const products = [
     price: 3500,
     discountPercent: 10,
     rating: 4.6,
-    isAvailable: true
+    isAvailable: true,
+    image: 'images/product-4.webp',
+    imageAlt: 'Чёрный сканер штрихкодов на подставке с USB-кабелем',
+    imageWidth: 720,
+    imageHeight: 540,
+    imageSrcset: '',
+    description: 'Ручной USB-сканер на подставке для считывания штрихкодов при работе с товарами.',
+    detailsUrl: '',
+    statusLabel: ''
   },
   {
     id: 5,
@@ -42,7 +74,15 @@ const products = [
     price: 1500,
     discountPercent: 5,
     rating: 4.7,
-    isAvailable: true
+    isAvailable: true,
+    image: 'images/product-5.webp',
+    imageAlt: 'Стопка бланков с таблицами и жёлтая папка',
+    imageWidth: 720,
+    imageHeight: 540,
+    imageSrcset: '',
+    description: 'Набор шаблонов таблиц для типовых бухгалтерских отчётов в 1С.',
+    detailsUrl: '',
+    statusLabel: ''
   },
   {
     id: 6,
@@ -51,6 +91,14 @@ const products = [
     price: 4500,
     discountPercent: 0,
     rating: 4.8,
-    isAvailable: false
+    isAvailable: false,
+    image: 'images/product-6.webp',
+    imageAlt: 'Ноутбук с электронной таблицей, блокнот и карандаш',
+    imageWidth: 720,
+    imageHeight: 540,
+    imageSrcset: '',
+    description: 'Учебный курс по ведению учёта и подготовке отчётности в «1С:Бухгалтерии».',
+    detailsUrl: '',
+    statusLabel: ''
   }
 ];

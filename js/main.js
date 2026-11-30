@@ -206,29 +206,126 @@ function createProductSummary(product) {
   return `${product.title} — ${formatPrice(finalPrice)} (${status})`;
 }
 
-// Данные товара подключены на главной и в каталоге.
-if (typeof product !== 'undefined') {
-  const productSummary = createProductSummary(product);
-  const canBuy = product.price > 0 && product.isAvailable;
+// Обработка массива товаров.
+function getProductTitles(products) {
+  return products.map((product) => product.title);
+}
+
+function getAvailableProducts(products) {
+  return products.filter((product) => product.isAvailable);
+}
+
+function searchProducts(products, query) {
+  const normalizedQuery = query.trim().toLowerCase();
+
+  if (normalizedQuery === '') {
+    return products;
+  }
+
+  return products.filter((product) => product.title.toLowerCase().includes(normalizedQuery));
+}
+
+function filterProductsByCategory(products, category) {
+  if (category === 'all') {
+    return products;
+  }
+
+  return products.filter((product) => product.category === category);
+}
+
+function sortProductsByPrice(products, direction = 'asc') {
+  // sort меняет массив, поэтому сортируем его копию.
+  const productsCopy = [...products];
+
+  if (direction === 'desc') {
+    return productsCopy.sort((firstProduct, secondProduct) => secondProduct.price - firstProduct.price);
+  }
+
+  return productsCopy.sort((firstProduct, secondProduct) => firstProduct.price - secondProduct.price);
+}
+
+function findProductById(products, id) {
+  return products.find((product) => product.id === id);
+}
+
+function calculateTotalPrice(products) {
+  return products.reduce((total, product) => total + product.price, 0);
+}
+
+function countAvailableProducts(products) {
+  return getAvailableProducts(products).length;
+}
+
+function calculateAveragePrice(products) {
+  if (products.length === 0) {
+    return 0;
+  }
+
+  return Math.round(calculateTotalPrice(products) / products.length);
+}
+
+function getPreparedProducts(products, query, category, sortDirection) {
+  const matchingProducts = searchProducts(products, query);
+  const categoryProducts = filterProductsByCategory(matchingProducts, category);
+
+  return sortProductsByPrice(categoryProducts, sortDirection);
+}
+
+// Массив товаров подключён на главной и в каталоге.
+if (typeof products !== 'undefined') {
+  const query = 'ко';
+  const category = 'Программное обеспечение';
+  const selectedProduct = findProductById(products, 3);
+  const searchResult = searchProducts(products, query);
+  const availableCount = countAvailableProducts(products);
+  const averagePrice = calculateAveragePrice(products);
 
   console.log('Файл main.js подключён');
-  console.log(product);
-  console.table(product);
-  console.log('Цена:', formatPrice(product.price));
-  console.log('Скидка в рублях:', calculateDiscount(product.price, product.discountPercent));
-  console.log('Итоговая цена в рублях:', calculateFinalPrice(product.price, product.discountPercent));
-  console.log('Статус:', getProductStatus(product));
-  console.log('Можно заказать:', canBuy);
-  console.log(productSummary);
+  console.log(products);
+  console.table(products);
+  console.log('Названия товаров:', getProductTitles(products));
+
+  console.log('Товары в наличии');
+  console.table(getAvailableProducts(products));
+
+  console.log('Результаты поиска по запросу:', query);
+  console.table(searchResult);
+
+  console.log('Товары категории:', category);
+  console.table(filterProductsByCategory(products, category));
+
+  console.log('Сортировка по возрастанию цены');
+  console.table(sortProductsByPrice(products, 'asc'));
+
+  console.log('Сортировка по убыванию цены');
+  console.table(sortProductsByPrice(products, 'desc'));
+
+  if (selectedProduct) {
+    console.log('Товар с ID 3:', selectedProduct.title);
+  } else {
+    console.log('Товар не найден');
+  }
+
+  console.log('Общая стоимость в рублях:', calculateTotalPrice(products));
+  console.log('Товаров в наличии:', availableCount);
+  console.log('Средняя цена в рублях:', averagePrice);
+
+  console.log('Поиск, фильтрация по категории и сортировка по возрастанию цены');
+  console.table(getPreparedProducts(products, query, category, 'asc'));
 
   const messageElement = document.querySelector('.js-message');
   const productOutputElement = document.querySelector('.product-output');
 
   if (messageElement) {
-    messageElement.textContent = 'JavaScript подключён корректно.';
+    messageElement.textContent = 'Массив товаров и функции обработки данных подключены.';
   }
 
   if (productOutputElement) {
-    productOutputElement.textContent = productSummary;
+    productOutputElement.textContent = [
+      `Всего товаров: ${products.length}`,
+      `Товаров в наличии: ${availableCount}`,
+      `Средняя цена: ${formatPrice(averagePrice)}`,
+      `Результатов поиска "${query}": ${searchResult.length}`
+    ].join('\n');
   }
 }

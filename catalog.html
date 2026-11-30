@@ -84,7 +84,19 @@
         <h2>Список товаров</h2>
 
         <p class="catalog-count" aria-live="polite" aria-atomic="true" hidden></p>
-        <p class="catalog-empty" hidden>По заданным условиям ничего не найдено.</p>
+        <div class="catalog-empty" hidden>
+          <img
+            class="catalog-empty__image"
+            src="images/catalog-empty.webp"
+            alt=""
+            width="480"
+            height="360"
+            loading="lazy"
+          >
+          <p class="catalog-empty__title">По заданным условиям ничего не найдено.</p>
+          <p class="catalog-empty__hint">Попробуйте другой запрос или сбросьте фильтры.</p>
+          <button class="button button--primary" id="catalog-reset" type="button">Сбросить фильтры</button>
+        </div>
 
         <div class="products-grid" data-products-container>
           <article class="product-card">

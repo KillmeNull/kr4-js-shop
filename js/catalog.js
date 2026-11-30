@@ -136,6 +136,22 @@ if (catalogFilters && catalogSearch && categoryFilter && catalogSort &&
     updateCatalog();
   });
 
+  const resetFiltersButton = document.querySelector('#catalog-reset');
+
+  if (resetFiltersButton) {
+    resetFiltersButton.addEventListener('click', () => {
+      catalogSearch.value = '';
+      categoryFilter.value = 'all';
+      catalogSort.value = 'default';
+      catalogState.query = '';
+      catalogState.category = 'all';
+      catalogState.sort = 'default';
+
+      catalogSearch.focus();
+      updateCatalog();
+    });
+  }
+
   // Один обработчик работает с карточками после любого обновления каталога.
   productsContainer.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-action="select-product"]');

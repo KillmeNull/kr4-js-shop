@@ -177,3 +177,58 @@ if (orderForm) {
     successMessage.scrollIntoView({ block: 'center' });
   });
 }
+
+// Расчёты для учебного примера с товаром.
+function formatPrice(price) {
+  return `${price} руб.`;
+}
+
+function calculateDiscount(price, discountPercent) {
+  return price * discountPercent / 100;
+}
+
+function calculateFinalPrice(price, discountPercent) {
+  return price - calculateDiscount(price, discountPercent);
+}
+
+function getProductStatus(product) {
+  if (product.isAvailable) {
+    return 'В наличии';
+  }
+
+  return 'Нет в наличии';
+}
+
+function createProductSummary(product) {
+  const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
+  const status = getProductStatus(product);
+
+  return `${product.title} — ${formatPrice(finalPrice)} (${status})`;
+}
+
+// Данные товара подключены на главной и в каталоге.
+if (typeof product !== 'undefined') {
+  const productSummary = createProductSummary(product);
+  const canBuy = product.price > 0 && product.isAvailable;
+
+  console.log('Файл main.js подключён');
+  console.log(product);
+  console.table(product);
+  console.log('Цена:', formatPrice(product.price));
+  console.log('Скидка в рублях:', calculateDiscount(product.price, product.discountPercent));
+  console.log('Итоговая цена в рублях:', calculateFinalPrice(product.price, product.discountPercent));
+  console.log('Статус:', getProductStatus(product));
+  console.log('Можно заказать:', canBuy);
+  console.log(productSummary);
+
+  const messageElement = document.querySelector('.js-message');
+  const productOutputElement = document.querySelector('.product-output');
+
+  if (messageElement) {
+    messageElement.textContent = 'JavaScript подключён корректно.';
+  }
+
+  if (productOutputElement) {
+    productOutputElement.textContent = productSummary;
+  }
+}

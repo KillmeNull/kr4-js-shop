@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Каталог товаров учебного интернет-магазина.">
+  <title>Каталог товаров — Перекупы 1С</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Каталог товаров — Перекупы 1С">
+  <meta property="og:description" content="Каталог товаров учебного интернет-магазина.">
+  <meta property="og:image" content="https://killmenull.github.io/kr1-html-css-shop/images/preview.jpg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">Перекупы 1С</a>
+      <button class="button button--secondary site-header__menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" hidden>Меню</button>
+
+      <nav class="site-nav" id="site-navigation" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts">Обратная связь</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <span class="breadcrumbs__current" aria-current="page">Каталог</span>
+    </nav>
+
+    <section class="section">
+      <h1>Каталог товаров</h1>
+      <p>
+        В каталоге представлены калькулятор, программа для бухгалтерского учёта
+        и курс разработки на 1С. Откройте карточку товара, чтобы посмотреть
+        описание и характеристики.
+      </p>
+    </section>
+
+    <section class="catalog-layout">
+      <aside class="catalog-filters">
+        <h2>Фильтры</h2>
+
+        <form class="filters-form" action="#" method="get">
+          <fieldset class="filters-form__group">
+            <legend class="filters-form__legend">Категория</legend>
+
+            <label class="filters-form__label">
+              <input type="checkbox" name="category" value="all">
+              Все товары
+            </label>
+
+            <label class="filters-form__label">
+              <input type="checkbox" name="category" value="popular">
+              Популярные
+            </label>
+
+            <label class="filters-form__label">
+              <input type="checkbox" name="category" value="new">
+              Новинки
+            </label>
+          </fieldset>
+
+          <fieldset class="filters-form__group">
+            <legend class="filters-form__legend">Цена</legend>
+
+            <label class="filters-form__label" for="price-from">От</label>
+            <input class="filters-form__input" id="price-from" name="price-from" type="number" min="0" placeholder="0">
+
+            <label class="filters-form__label" for="price-to">До</label>
+            <input class="filters-form__input" id="price-to" name="price-to" type="number" min="0" placeholder="5000">
+          </fieldset>
+
+          <button class="button button--primary" type="submit">Применить</button>
+        </form>
+      </aside>
+
+      <section class="catalog-products">
+        <h2>Список товаров</h2>
+
+        <div class="products-grid">
+          <article class="product-card">
+            <img
+          class="product-card__image"
+          src="images/product-1.jpg"
+          srcset="images/product-1-240.jpg 240w,
+                  images/product-1-320.jpg 320w,
+                  images/product-1.jpg 440w"
+          sizes="(min-width: 1280px) 254px,
+                 (min-width: 1232px) 406px,
+                 (min-width: 1024px) calc(50vw - 210px),
+                 (min-width: 640px) calc(50vw - 58px),
+                 calc(100vw - 66px)"
+          alt="Жёлтый настольный калькулятор 1С с красными клавишами"
+          width="440"
+          height="454"
+          loading="lazy"
+        >
+            <h3 class="product-card__title"><a class="product-card__link" href="product.html">Калькулятор 1С</a></h3>
+            <p class="product-card__description">Настольный 12-разрядный калькулятор в фирменных цветах для бухгалтера и кассира.</p>
+            <p class="product-card__price">Цена: 1000 руб.</p>
+            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
+          </article>
+
+          <article class="product-card product-card--discount">
+            <span class="product-card__badge">Скидка</span>
+            <img
+          class="product-card__image"
+          src="images/product-2.jpg"
+          srcset="images/product-2-240.jpg 240w,
+                  images/product-2-320.jpg 320w,
+                  images/product-2.jpg 395w"
+          sizes="(min-width: 1280px) 254px,
+                 (min-width: 1232px) 406px,
+                 (min-width: 1024px) calc(50vw - 210px),
+                 (min-width: 640px) calc(50vw - 58px),
+                 calc(100vw - 66px)"
+          alt="Жёлтая коробка программы «1С:Бухгалтерия сельскохозяйственного предприятия» с изображением трактора"
+          width="395"
+          height="506"
+          loading="lazy"
+        >
+            <h3 class="product-card__title"><a class="product-card__link" href="product-2.html">Коробочка 1С:Бухгалтерия</a></h3>
+            <p class="product-card__description">Коробочная версия программы для ведения учёта на сельскохозяйственном предприятии.</p>
+            <p class="product-card__price">Цена: 2000 руб.</p>
+            <a class="button button--primary product-card__button" href="product-2.html">Подробнее</a>
+          </article>
+
+          <article class="product-card">
+            <img
+          class="product-card__image"
+          src="images/product-3.jpg"
+          srcset="images/product-3-240.jpg 240w,
+                  images/product-3-320.jpg 320w,
+                  images/product-3-480.jpg 480w,
+                  images/product-3-640.jpg 640w,
+                  images/product-3.jpg 800w"
+          sizes="(min-width: 1280px) 254px,
+                 (min-width: 1232px) 406px,
+                 (min-width: 1024px) calc(50vw - 210px),
+                 (min-width: 640px) calc(50vw - 58px),
+                 calc(100vw - 66px)"
+          alt="Преподаватель в жёлтой футболке 1С выступает с микрофоном на фоне плаката «1С:ERP»"
+          width="800"
+          height="775"
+          loading="lazy"
+        >
+            <h3 class="product-card__title"><a class="product-card__link" href="product-3.html">Курс 1С разработчик</a></h3>
+            <p class="product-card__description">Практический курс по разработке на платформе «1С:Предприятие» с опытным наставником.</p>
+            <p class="product-card__price">Цена: 5000 руб.</p>
+            <a class="button button--primary product-card__button" href="product-3.html">Подробнее</a>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>&copy; 2026 Учебный проект. Все права защищены.</p>
+      <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+      <a class="button button--primary to-top" href="#">Наверх</a>
+    </div>
+  </footer>
+
+</body>
+</html>

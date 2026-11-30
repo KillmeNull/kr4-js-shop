@@ -1,0 +1,135 @@
+/* Mobile First: базовые стили находятся в style.css. */
+@media (min-width: 640px) {
+  .hero__actions {
+    flex-direction: row;
+  }
+
+  .products-grid,
+  .reviews {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    /* Запас под шапку с меню в две строки при переходе по якорям. */
+    --header-offset: 216px;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+  }
+
+  .product {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product__actions,
+  .order-form__actions {
+    flex-direction: row;
+  }
+
+  .order-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 440px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .products-grid,
+  .reviews {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .catalog-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-areas: "filters products";
+  }
+
+  /* Учитываем место, занятое боковым фильтром. */
+  .catalog-products .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --header-offset: 112px;
+  }
+
+  .site-header__inner {
+    flex-wrap: nowrap;
+    gap: var(--space-lg);
+  }
+
+  .site-nav {
+    flex-basis: auto;
+    margin-left: auto;
+  }
+
+  .site-nav__list {
+    justify-content: flex-end;
+  }
+}
+
+@media (min-width: 1280px) {
+  .products-grid {
+    /* Три товара заполняют строку; четвёртая колонка появится с четвёртым товаром. */
+    grid-template-columns: repeat(auto-fit, minmax(254px, 1fr));
+  }
+
+  .catalog-products .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* На широком экране кнопка помещается в правом поле вне контейнера 1200px. */
+@media (min-width: 1440px) {
+  .to-top {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    margin: 0;
+    z-index: var(--z-to-top);
+  }
+}
+
+/* Высокий фильтр закрепляется только там, где он помещается по высоте.
+   Отступ учитывает sticky-шапку; на низком экране фильтр прокручивается обычно. */
+@media (min-width: 1024px) and (min-height: 800px) {
+  .catalog-filters {
+    position: sticky;
+    top: var(--header-offset);
+  }
+}
+
+/* В альбомной ориентации шапка не отнимает место у содержимого. */
+@media (min-width: 768px) and (max-height: 599px) {
+  :root {
+    --header-offset: 16px;
+  }
+
+  .site-header {
+    position: static;
+  }
+}
+
+/* Учитываем системную настройку уменьшения анимации. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

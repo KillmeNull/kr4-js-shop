@@ -55,6 +55,41 @@ if (menuToggle && siteNavigation) {
   updateNavigation();
 }
 
+// Переключатель темы для общей шапки.
+if (menuToggle) {
+  const themeToggle = document.createElement('button');
+  themeToggle.classList.add('button', 'button--secondary', 'site-header__theme-toggle');
+  themeToggle.type = 'button';
+  themeToggle.setAttribute('aria-label', 'Тёмная тема');
+  themeToggle.title = 'Переключить тему';
+
+  let darkTheme = false;
+  try {
+    darkTheme = localStorage.getItem('shop-theme') === 'dark';
+  } catch {
+    // Если хранилище недоступно, начинаем со светлой темы.
+  }
+
+  function updateTheme() {
+    document.documentElement.classList.toggle('theme-dark', darkTheme);
+    themeToggle.setAttribute('aria-pressed', String(darkTheme));
+    themeToggle.textContent = darkTheme ? '☀' : '☾';
+  }
+
+  themeToggle.addEventListener('click', () => {
+    darkTheme = !darkTheme;
+    updateTheme();
+    try {
+      localStorage.setItem('shop-theme', darkTheme ? 'dark' : 'light');
+    } catch {
+      // Тема переключается в текущей вкладке и без сохранения.
+    }
+  });
+
+  updateTheme();
+  menuToggle.before(themeToggle);
+}
+
 // Расчёты для учебного примера с товаром.
 function formatPrice(price) {
   return `${price} руб.`;

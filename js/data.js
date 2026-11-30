@@ -100,5 +100,39 @@ const products = [
     description: 'Учебный курс по ведению учёта и подготовке отчётности в «1С:Бухгалтерии».',
     detailsUrl: '',
     statusLabel: ''
+  },
+  {
+    id: 7,
+    title: 'USB-принтер этикеток для 1С',
+    category: 'Офисная техника',
+    price: 4200,
+    discountPercent: 0,
+    rating: 4.6,
+    isAvailable: true,
+    image: 'images/product-7.webp',
+    imageAlt: 'Чёрный настольный термопринтер с этикеткой со штрихкодом',
+    imageWidth: 720,
+    imageHeight: 540,
+    imageSrcset: '',
+    description: 'Термопринтер для печати этикеток со штрихкодами при работе с товарами в 1С.',
+    detailsUrl: '',
+    statusLabel: ''
+  },
+  {
+    id: 8,
+    title: 'Справочник по настройке 1С',
+    category: 'Обучение',
+    price: 2500,
+    discountPercent: 0,
+    rating: 4.8,
+    isAvailable: true,
+    image: 'images/product-8.webp',
+    imageAlt: 'Жёлтая книга с цветными закладками на тёмном блокноте',
+    imageWidth: 720,
+    imageHeight: 540,
+    imageSrcset: '',
+    description: 'Печатный справочник с примерами настройки 1С для учёта и отчётности.',
+    detailsUrl: '',
+    statusLabel: ''
   }
 ];

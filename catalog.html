@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="css/responsive.css">
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/shop-storage.js" defer></script>
+  <script src="js/cart.js" defer></script>
   <script src="js/catalog.js" defer></script>
 </head>
 <body>
@@ -26,6 +28,7 @@
         <ul class="site-nav__list">
           <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
           <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
@@ -77,11 +80,15 @@
               <option value="title-asc">По названию от А до Я</option>
             </select>
           </div>
+          <label class="filters-form__label">
+            <input id="catalog-favorites" type="checkbox"> Только избранное
+          </label>
         </div>
       </aside>
 
       <section class="catalog-products">
-        <h2>Список товаров</h2>
+        <h2 id="catalog-results-heading" tabindex="-1">Список товаров</h2>
+        <p id="catalog-cart-count" role="status" hidden></p>
 
         <p class="catalog-count" aria-live="polite" aria-atomic="true" hidden></p>
         <div class="catalog-empty" hidden>
@@ -171,6 +178,12 @@
             <a class="button button--primary product-card__button" href="product-3.html">Подробнее</a>
           </article>
         </div>
+
+        <nav class="catalog-pagination" id="catalog-pagination" aria-label="Страницы каталога" hidden>
+          <button class="button button--secondary" id="catalog-previous" type="button">Назад</button>
+          <span id="catalog-page" aria-live="polite"></span>
+          <button class="button button--secondary" id="catalog-next" type="button">Дальше</button>
+        </nav>
       </section>
     </section>
   </main>
@@ -182,6 +195,18 @@
       <a class="button button--primary to-top" href="#">Наверх</a>
     </div>
   </footer>
+
+  <dialog class="order-dialog product-dialog" id="catalog-product-dialog" aria-labelledby="catalog-dialog-title">
+    <div class="order-dialog__header">
+      <h2 class="order-dialog__title" id="catalog-dialog-title"></h2>
+      <button class="button button--secondary order-dialog__close" type="button" id="catalog-dialog-close" aria-label="Закрыть окно товара" autofocus>×</button>
+    </div>
+    <img class="product-card__image" src="images/product-1.jpg" alt="" loading="lazy">
+    <p id="catalog-dialog-description"></p>
+    <p id="catalog-dialog-rating"></p>
+    <p id="catalog-dialog-price"></p>
+    <p id="catalog-dialog-status"></p>
+  </dialog>
 
 </body>
 </html>

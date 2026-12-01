@@ -11,7 +11,10 @@
   <meta property="og:image" content="https://killmenull.github.io/kr1-html-css-shop/images/preview.jpg">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/shop-storage.js" defer></script>
+  <script src="js/cart.js" defer></script>
   <script src="js/validation.js" defer></script>
 </head>
 <body>
@@ -25,6 +28,7 @@
         <ul class="site-nav__list">
           <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
@@ -46,6 +50,13 @@
         Заполните форму, чтобы оставить заявку. Обязательные поля: имя (не менее двух символов), e-mail,
         телефон, тема заявки и согласие на обработку данных.
       </p>
+
+      <section class="cart-summary" id="order-cart-summary" hidden>
+        <h2>Товары из корзины</h2>
+        <ul></ul>
+        <p>Итого: <strong id="order-cart-total"></strong></p>
+        <p><a href="cart.html">Изменить корзину</a></p>
+      </section>
 
       <form class="order-form order-form--page" id="order-form" action="#" method="post">
         <div class="order-form__field">

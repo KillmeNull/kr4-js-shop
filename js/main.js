@@ -145,15 +145,12 @@ function filterProductsByCategory(products, category) {
   return products.filter((product) => product.category === category);
 }
 
-function sortProductsByPrice(products, direction = 'asc') {
+function sortProductsByPrice(products, direction = 'asc', getPrice = product => product.price) {
   // sort меняет массив, поэтому сортируем его копию.
-  const productsCopy = [...products];
-
-  if (direction === 'desc') {
-    return productsCopy.sort((firstProduct, secondProduct) => secondProduct.price - firstProduct.price);
-  }
-
-  return productsCopy.sort((firstProduct, secondProduct) => firstProduct.price - secondProduct.price);
+  return [...products].sort((firstProduct, secondProduct) => {
+    const difference = getPrice(firstProduct) - getPrice(secondProduct);
+    return direction === 'desc' ? -difference : difference;
+  });
 }
 
 function findProductById(products, id) {
